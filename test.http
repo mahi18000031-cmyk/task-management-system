@@ -1,0 +1,38 @@
+
+# PUT http://localhost:8080/tasks/1
+# Content-Type: application/json
+
+# {
+#   "title": "Learn Spring Boot Updated",
+#   "description": "CRUD Completed",
+#   "status": "Completed",
+#   "dueDate": "2026-07-25"
+# }
+# DELETE http://localhost:8080/tasks/1
+
+# POST http://localhost:8080/tasks
+# Content-Type: application/json
+
+# {
+#   "title": "Learn Spring Boot",
+#   "description": "Build Task Management System",
+#   "status": "Pending",
+#   "dueDate": "2026-07-20"
+# }
+# GET http://localhost:8080/tasks/search?title=Spring
+# POST http://localhost:8080/auth/register
+# Content-Type: application/json
+
+# {
+#     "name":"Rishu",
+#     "email":"rishu@gmail.com",
+#     "password":"Password@123"
+# }
+
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+    "email":"rishu@gmail.com",
+    "password":"Password@123"
+}
