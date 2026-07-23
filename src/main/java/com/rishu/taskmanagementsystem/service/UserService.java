@@ -8,6 +8,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.rishu.taskmanagementsystem.dto.LoginRequest;
 import java.util.Optional;
+import com.rishu.taskmanagementsystem.dto.LoginResponse;
 @Service
 public class UserService {
 
@@ -17,7 +18,16 @@ public class UserService {
     @Autowired
     private BCryptPasswordEncoder passwordEncoder;
 
+    @Autowired
+private JwtService jwtService;
+
     public User register(RegisterRequest request) {
+        Optional<User> existingUser =
+        userRepository.findByEmail(request.getEmail());
+
+if (existingUser.isPresent()) {
+    throw new RuntimeException("Email already registered");
+}
 
         User user = new User();
 
@@ -31,20 +41,35 @@ public class UserService {
 
         return userRepository.save(user);
     }
-    public String login(LoginRequest request) {
+    public LoginResponse login(LoginRequest request) {
 
     Optional<User> optionalUser = userRepository.findByEmail(request.getEmail());
 
     if (optionalUser.isEmpty()) {
-        return "User not found";
+        throw new RuntimeException("User not found");
     }
 
     User user = optionalUser.get();
 
     if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-        return "Invalid password";
+        throw new RuntimeException("Invalid password");
     }
 
-    return "Login Successful";
+    String token = jwtService.generateToken(user.getEmail());
+
+    return new LoginResponse(
+            token,
+            user.getName(),
+            user.getEmail(),
+            user.getRole()
+    );
+}
+public User getProfile(String email) {
+
+    return userRepository
+            .findByEmail(email)
+            .orElseThrow(() ->
+                    new RuntimeException("User not found"));
+
 }
 }
